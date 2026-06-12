@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leaderboard - QuizRank</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="leaderboard-container">
+
+        <h1>🏆 Leaderboard</h1>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Rank</th>
+
+                    <th>Name</th>
+
+                    <th>Score</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="leaderboardBody">
+
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <button onclick="window.location.href='dashboard.html'">
+            ⬅ Back to Dashboard
+        </button>
+
+    </div>
+
+    <script>
+
+        let leaderboard =
+            JSON.parse(localStorage.getItem("leaderboard")) || [];
+
+        leaderboard.sort((a, b) => b.score - a.score);
+
+        const tbody =
+            document.getElementById("leaderboardBody");
+
+        if (leaderboard.length === 0) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="3">
+                        No records available.
+                    </td>
+                </tr>
+            `;
+
+        } else {
+
+            leaderboard.forEach((player, index) => {
+
+                tbody.innerHTML += `
+
+                    <tr>
+
+                        <td>${index + 1}</td>
+
+                        <td>${player.name}</td>
+
+                        <td>${player.score}</td>
+
+                    </tr>
+
+                `;
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

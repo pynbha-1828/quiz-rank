@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - QuizRank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>👤 My Profile</h1>
+
+        <div class="profile-card">
+
+            <p>
+                <strong>Name:</strong>
+                <span id="name"></span>
+            </p>
+
+            <p>
+                <strong>Joined Date:</strong>
+                <span id="joinedDate"></span>
+            </p>
+
+            <p>
+                <strong>Highest Score:</strong>
+                <span id="highestScore"></span>
+            </p>
+
+            <p>
+                <strong>Average Score:</strong>
+                <span id="averageScore"></span>%
+            </p>
+
+        </div>
+
+        <br>
+
+        <button onclick="window.location.href='dashboard.html'">
+            ⬅ Back to Dashboard
+        </button>
+
+    </div>
+<script>
+    document.getElementById("name").textContent =
+        localStorage.getItem("currentUser") || "Not Available";
+
+    const userEmail = localStorage.getItem("userId");
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const currentUserData = users.find(
+        user => user.email === userEmail
+    );
+
+    document.getElementById("joinedDate").textContent =
+        currentUserData?.joinedDate || "Not Available";
+
+    const leaderboard =
+        JSON.parse(localStorage.getItem("leaderboard")) || [];
+
+    const currentUser =
+        localStorage.getItem("currentUser");
+
+    const userScores = leaderboard
+        .filter(player => player.name === currentUser)
+        .map(player => player.score);
+
+    if (userScores.length > 0) {
+
+        const highest = Math.max(...userScores);
+
+        const average = (
+            userScores.reduce((a, b) => a + b, 0) /
+            userScores.length
+        ).toFixed(0);
+
+        document.getElementById("highestScore").textContent =
+            highest;
+
+        document.getElementById("averageScore").textContent =
+            average;
+
+    } else {
+
+        document.getElementById("highestScore").textContent = "0";
+
+        document.getElementById("averageScore").textContent = "0";
+    }
+</script>
+
+</body>
+</html>
